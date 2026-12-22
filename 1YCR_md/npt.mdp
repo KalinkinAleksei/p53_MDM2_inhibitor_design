@@ -1,0 +1,51 @@
+; npt.mdp - NPT equilibration
+define                  = -DPOSRES
+refcoord_scaling        = com
+integrator              = md
+nsteps                  = 50000        ; 100 ps
+dt                      = 0.002
+
+; output control
+nstxout                 = 500
+nstvout                 = 500
+nstenergy               = 500
+nstlog                  = 500
+
+; bond constraints
+continuation            = yes
+constraint_algorithm    = lincs
+constraints             = h-bonds
+lincs_iter              = 1
+lincs_order             = 4
+
+; neighbor searching
+cutoff-scheme           = Verlet
+nstlist                 = 10
+rlist                   = 1.0
+rcoulomb                = 1.0
+rvdw                    = 1.0
+
+; electrostatics
+coulombtype             = PME
+pme_order               = 4
+fourierspacing          = 0.16
+
+; temperature coupling
+tcoupl                  = V-rescale
+tc-grps                 = Protein Non-Protein
+tau_t                   = 0.1     0.1
+ref_t                   = 300     300
+
+; pressure coupling
+pcoupl                  = C-rescale
+pcoupltype              = isotropic
+tau_p                   = 2.0
+ref_p                   = 1.0
+compressibility         = 4.5e-5
+
+; periodic boundary conditions
+pbc                     = xyz
+DispCorr                = EnerPres
+
+; velocities
+gen_vel                 = no
