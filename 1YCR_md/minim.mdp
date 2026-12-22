@@ -1,0 +1,19 @@
+; minim.mdp - energy minimization
+integrator      = steep
+emtol           = 1000.0
+emstep          = 0.01
+nsteps          = 50000
+
+; neighbor searching
+cutoff-scheme   = Verlet
+nstlist         = 10
+rlist           = 1.0
+pbc             = xyz
+
+; electrostatics
+coulombtype     = PME
+rcoulomb        = 1.0
+
+; van der Waals
+vdwtype         = Cut-off
+rvdw            = 1.0
